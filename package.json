@@ -1,0 +1,28 @@
+{
+  "name": "cdk-workspace",
+  "version": "0.1.0",
+  "description": "AWS CDK project to provision a Red Hat Enterprise Linux 9.4 EC2 instance with user management",
+  "main": "bin/cdk-workspace.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy",
+    "destroy": "cdk destroy",
+    "diff": "cdk diff"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "aws-cdk-lib": "^2.82.0",
+    "constructs": "^10.2.0",
+    "source-map-support": "^0.5.21"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/source-map-support": "^0.5.10",
+    "aws-cdk": "^2.82.0",
+    "typescript": "~5.2.0"
+  }
+}

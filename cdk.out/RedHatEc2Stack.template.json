@@ -1,0 +1,337 @@
+{
+ "Description": "Red Hat Enterprise Linux 9.4 EC2 instance with user management",
+ "Resources": {
+  "RedHatVpcD49A48CA": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "RedHatEc2Stack/RedHatVpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatVpc/Resource"
+   }
+  },
+  "RedHatVpcpublicSubnet1Subnet2485AF08": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "RedHatEc2Stack/RedHatVpc/publicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "RedHatVpcD49A48CA"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatVpc/publicSubnet1/Subnet"
+   }
+  },
+  "RedHatVpcpublicSubnet1RouteTable51AFBB8C": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "RedHatEc2Stack/RedHatVpc/publicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "RedHatVpcD49A48CA"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatVpc/publicSubnet1/RouteTable"
+   }
+  },
+  "RedHatVpcpublicSubnet1RouteTableAssociationA2A00EA7": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "RedHatVpcpublicSubnet1RouteTable51AFBB8C"
+    },
+    "SubnetId": {
+     "Ref": "RedHatVpcpublicSubnet1Subnet2485AF08"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatVpc/publicSubnet1/RouteTableAssociation"
+   }
+  },
+  "RedHatVpcpublicSubnet1DefaultRoute3FCB0F97": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "RedHatVpcIGW00EEAA9A"
+    },
+    "RouteTableId": {
+     "Ref": "RedHatVpcpublicSubnet1RouteTable51AFBB8C"
+    }
+   },
+   "DependsOn": [
+    "RedHatVpcVPCGWCDDFD70B"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatVpc/publicSubnet1/DefaultRoute"
+   }
+  },
+  "RedHatVpcIGW00EEAA9A": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "RedHatEc2Stack/RedHatVpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatVpc/IGW"
+   }
+  },
+  "RedHatVpcVPCGWCDDFD70B": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "RedHatVpcIGW00EEAA9A"
+    },
+    "VpcId": {
+     "Ref": "RedHatVpcD49A48CA"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatVpc/VPCGW"
+   }
+  },
+  "RedHatSG260E23FF": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for RHEL 9.4 EC2 instance",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow SSH from anywhere",
+      "FromPort": 22,
+      "IpProtocol": "tcp",
+      "ToPort": 22
+     }
+    ],
+    "VpcId": {
+     "Ref": "RedHatVpcD49A48CA"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatSG/Resource"
+   }
+  },
+  "RedHatEc2Role0B3D2C21": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ec2.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "IAM role for RHEL 9.4 EC2 instance",
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/AmazonSSMManagedInstanceCore"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatEc2Role/Resource"
+   }
+  },
+  "RedHatInstanceInstanceProfile0AF56123": {
+   "Type": "AWS::IAM::InstanceProfile",
+   "Properties": {
+    "Roles": [
+     {
+      "Ref": "RedHatEc2Role0B3D2C21"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatInstance/InstanceProfile"
+   }
+  },
+  "RedHatInstance04D29FB8": {
+   "Type": "AWS::EC2::Instance",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "BlockDeviceMappings": [
+     {
+      "DeviceName": "/dev/sda1",
+      "Ebs": {
+       "DeleteOnTermination": true,
+       "Encrypted": true,
+       "VolumeSize": 30,
+       "VolumeType": "gp3"
+      }
+     }
+    ],
+    "IamInstanceProfile": {
+     "Ref": "RedHatInstanceInstanceProfile0AF56123"
+    },
+    "ImageId": "ami-03137f1c4d12e4ac5",
+    "InstanceType": "t3.micro",
+    "SecurityGroupIds": [
+     {
+      "Fn::GetAtt": [
+       "RedHatSG260E23FF",
+       "GroupId"
+      ]
+     }
+    ],
+    "SubnetId": {
+     "Ref": "RedHatVpcpublicSubnet1Subnet2485AF08"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "RedHatEc2Stack/RedHatInstance"
+     }
+    ],
+    "UserData": {
+     "Fn::Base64": "#!/bin/bash -xe\nexec > >(tee /var/log/user-data.log | logger -t user-data -s 2>/dev/console) 2>&1\n#!/bin/bash\n# =============================================================================\n# user-management.sh\n# Executed on first boot via EC2 UserData (cloud-init) on RHEL 9.4\n# =============================================================================\nset -euo pipefail\n\nLOG_FILE=\"/var/log/user-management.log\"\nexec >> \"${LOG_FILE}\" 2>&1\n\necho \"==============================================\"\necho \"User Management Script Started: $(date)\"\necho \"==============================================\"\n\n# ─── System Update ─────────────────────────────────────────────────────────\necho \"[1/5] Updating system packages...\"\nyum update -y\n\n# ─── Install Useful Packages ────────────────────────────────────────────────\necho \"[2/5] Installing base packages...\"\nyum install -y \\\n  git \\\n  curl \\\n  wget \\\n  vim \\\n  net-tools \\\n  bash-completion\n\n# ─── Helper Functions ───────────────────────────────────────────────────────\ncreate_user() {\n  local username=\"$1\"\n  local comment=\"$2\"\n\n  if id \"${username}\" &>/dev/null; then\n    echo \"  [INFO] User '${username}' already exists — skipping creation.\"\n  else\n    useradd \\\n      --create-home \\\n      --shell /bin/bash \\\n      --comment \"${comment}\" \\\n      \"${username}\"\n    echo \"  [OK] User '${username}' created.\"\n  fi\n}\n\nadd_to_wheel() {\n  local username=\"$1\"\n  usermod -aG wheel \"${username}\"\n  echo \"  [OK] User '${username}' added to wheel (sudo) group.\"\n}\n\nset_password() {\n  local username=\"$1\"\n  local password=\"$2\"\n  echo \"${username}:${password}\" | chpasswd\n  # Force password change on first login\n  chage -d 0 \"${username}\"\n  echo \"  [OK] Password set for '${username}' — must change on first login.\"\n}\n\nsetup_ssh_dir() {\n  local username=\"$1\"\n  local home_dir\n  home_dir=$(eval echo \"~${username}\")\n\n  mkdir -p \"${home_dir}/.ssh\"\n  chmod 700 \"${home_dir}/.ssh\"\n  touch \"${home_dir}/.ssh/authorized_keys\"\n  chmod 600 \"${home_dir}/.ssh/authorized_keys\"\n  chown -R \"${username}:${username}\" \"${home_dir}/.ssh\"\n  echo \"  [OK] SSH directory configured for '${username}'.\"\n  echo \"  [NOTE] Add your public key to: ${home_dir}/.ssh/authorized_keys\"\n}\n\n# ─── Create Users ──────────────────────────────────────────────────────────\necho \"[3/5] Creating users...\"\n\n# appuser — Application service account with sudo access\ncreate_user \"appuser\" \"Application Service User\"\nadd_to_wheel \"appuser\"\nset_password \"appuser\" \"ChangeMe@AppUser2026!\"\nsetup_ssh_dir \"appuser\"\n\n# devuser — Developer account with sudo access\ncreate_user \"devuser\" \"Developer User\"\nadd_to_wheel \"devuser\"\nset_password \"devuser\" \"ChangeMe@DevUser2026!\"\nsetup_ssh_dir \"devuser\"\n\n# ─── Configure sudo ─────────────────────────────────────────────────────────\necho \"[4/5] Verifying sudo configuration...\"\n# Ensure the wheel group is enabled in sudoers (enabled by default on RHEL)\nif grep -q \"^%wheel\" /etc/sudoers; then\n  echo \"  [OK] wheel group sudo access is already enabled.\"\nelse\n  echo \"%wheel  ALL=(ALL)  ALL\" >> /etc/sudoers\n  echo \"  [OK] wheel group sudo access enabled.\"\nfi\n\n# ─── Summary ────────────────────────────────────────────────────────────────\necho \"[5/5] User management summary:\"\necho \"----------------------------------------------\"\nfor user in appuser devuser; do\n  echo \"  User: ${user}\"\n  echo \"    UID: $(id -u ${user})\"\n  echo \"    Groups: $(id -Gn ${user})\"\n  echo \"    Home: $(eval echo ~${user})\"\n  echo \"    Shell: $(getent passwd ${user} | cut -d: -f7)\"\ndone\necho \"----------------------------------------------\"\n\necho \"==============================================\"\necho \"User Management Script Completed: $(date)\"\necho \"==============================================\"\n"
+    }
+   },
+   "DependsOn": [
+    "RedHatEc2Role0B3D2C21"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/RedHatInstance/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/1WOTY7CMAyFz8I+DUyGCyAWiNVU7Ygtco3RGFqnShwqVPXuCFqoZvWeP/88O+vW33a1gC5meLpmNVe2LxXwaqCLx57Q2f7Qotme5ZBvTZ6qmrFMlZA+2ewKn5R+oapp5jPbxOiRQdnLZ/hp9qIUhHQHSh3cp5ip2qgC/jUkakrCFFjvu+BT+wr4B/YSFQSnk6MfDENj+8KPH7313c6DP3NNw2AKij6FcfknaZt0MOJPZC9xeXNr++XsanGJzFlIotyQLUZ9AAH42iQ9AQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "RedHatEc2Stack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "InstanceId": {
+   "Description": "EC2 Instance ID",
+   "Value": {
+    "Ref": "RedHatInstance04D29FB8"
+   },
+   "Export": {
+    "Name": "RedHatInstanceId"
+   }
+  },
+  "InstancePublicIp": {
+   "Description": "EC2 Instance Public IP Address",
+   "Value": {
+    "Fn::GetAtt": [
+     "RedHatInstance04D29FB8",
+     "PublicIp"
+    ]
+   },
+   "Export": {
+    "Name": "RedHatInstancePublicIp"
+   }
+  },
+  "SSMConnectCommand": {
+   "Description": "AWS SSM Session Manager connect command (no key pair needed)",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "aws ssm start-session --target ",
+      {
+       "Ref": "RedHatInstance04D29FB8"
+      },
+      " --region us-east-1"
+     ]
+    ]
+   }
+  },
+  "UserDataLogPath": {
+   "Description": "Path to UserData execution log on the instance",
+   "Value": "/var/log/user-data.log"
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "52.0.0",
+  "files": {
+    "06bb7f139b31bfdd51a0fff6816128ee3194596040b0d7b1fb6d7f0064eef03b": {
+      "displayName": "RedHatEc2Stack Template",
+      "source": {
+        "path": "RedHatEc2Stack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "148589905773-us-east-1-96dd0c7c": {
+          "bucketName": "cdk-hnb659fds-assets-148589905773-us-east-1",
+          "objectKey": "06bb7f139b31bfdd51a0fff6816128ee3194596040b0d7b1fb6d7f0064eef03b.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::148589905773:role/cdk-hnb659fds-file-publishing-role-148589905773-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

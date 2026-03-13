@@ -1,0 +1,110 @@
+{
+  "/RedHatEc2Stack/InstanceId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InstanceId"
+    }
+  ],
+  "/RedHatEc2Stack/InstancePublicIp": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InstancePublicIp"
+    }
+  ],
+  "/RedHatEc2Stack/SSMConnectCommand": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SSMConnectCommand"
+    }
+  ],
+  "/RedHatEc2Stack/UserDataLogPath": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "UserDataLogPath"
+    }
+  ],
+  "/RedHatEc2Stack/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    }
+  ],
+  "/RedHatEc2Stack/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatVpc/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatVpcD49A48CA"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatVpc/IGW": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatVpcIGW00EEAA9A"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatVpc/VPCGW": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatVpcVPCGWCDDFD70B"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatSG/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatSG260E23FF"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatEc2Role/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatEc2Role0B3D2C21"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatInstance/InstanceProfile": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatInstanceInstanceProfile0AF56123"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatInstance/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatInstance04D29FB8"
+    }
+  ],
+  "/RedHatEc2Stack/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatVpc/publicSubnet1/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatVpcpublicSubnet1Subnet2485AF08"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatVpc/publicSubnet1/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatVpcpublicSubnet1RouteTable51AFBB8C"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatVpc/publicSubnet1/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatVpcpublicSubnet1RouteTableAssociationA2A00EA7"
+    }
+  ],
+  "/RedHatEc2Stack/RedHatVpc/publicSubnet1/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RedHatVpcpublicSubnet1DefaultRoute3FCB0F97"
+    }
+  ]
+}
